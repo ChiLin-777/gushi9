@@ -3,8 +3,10 @@ import pytest
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from interactive import InteractivePractice
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from src.interactive import InteractivePractice
+from src.generator import QuestionGenerator
+from src.statistic import Statistician
 
 
 class TestInteractivePractice:
@@ -20,6 +22,8 @@ class TestInteractivePractice:
         assert practice._question_count == 10
         assert practice._max_num == 10
         assert "+" in practice._operations
+        assert isinstance(practice._generator, QuestionGenerator)
+        assert isinstance(practice._statistician, Statistician)
     
     def test_generate_addition(self, practice):
         """测试加法运算生成"""
@@ -70,6 +74,17 @@ class TestInteractivePractice:
                 elif " / " in q["expression"]:
                     operations_seen.add("/")
         assert len(operations_seen) >= 1
+    
+    def test_configure_difficulty(self, practice):
+        """测试配置难度"""
+        practice.configure(1)
+        assert practice._max_num == 10
+        
+        practice.configure(2)
+        assert practice._max_num == 20
+        
+        practice.configure(3)
+        assert practice._max_num == 100
 
 
 class TestScoreCalculation:

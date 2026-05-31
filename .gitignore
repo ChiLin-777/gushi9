@@ -19,12 +19,14 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+*.spec
 
 # Virtual Environment
 venv/
 ENV/
 env/
 .venv/
+.env/
 
 # IDE
 .vscode/
@@ -32,6 +34,7 @@ env/
 *.swp
 *.swo
 *~
+.DS_Store
 
 # Testing
 .pytest_cache/
@@ -39,16 +42,28 @@ env/
 htmlcov/
 .tox/
 .nox/
+test-results/
 
 # Project specific
 data/*.txt
 data/*.json
+data/records/
 !data/.gitkeep
 
 # OS
-.DS_Store
 Thumbs.db
 desktop.ini
 
 # Logs
 *.log
+logs/
+
+# Packaging
+*.exe
+*.dll
+*.pdb
+
+# PyInstaller
+*.spec
+build/
+dist/

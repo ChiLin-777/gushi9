@@ -3,8 +3,10 @@ import pytest
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from grader import Grader
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from src.grader import Grader
+from src.data_manager import DataManager
+from src.models import Question, GradingResult
 
 
 class TestGrader:
@@ -25,30 +27,65 @@ class TestGrader:
     def test_init_grader(self, grader):
         """测试批改器初始化"""
         assert grader is not None
+        assert isinstance(grader._data_manager, DataManager)
     
     def test_load_exercises(self, grader, test_files):
         """测试加载题目文件"""
-        questions = grader._load_exercises(test_files["exercise"])
+        questions = grader._data_manager.load_questions(test_files["exercise"])
         assert len(questions) > 0
-        assert questions[0]["index"] == 1
+        assert questions[0].index == 1
     
     def test_load_answers(self, grader, test_files):
         """测试加载答案文件（健壮性测试）"""
-        answers = grader._load_answers(test_files["correct_answer"])
+        answers = grader._data_manager.load_answers(test_files["correct_answer"])
         assert isinstance(answers, dict)
         if len(answers) > 0:
             assert 1 in answers
     
     def test_grade_with_files(self, grader, test_files):
         """测试批改功能"""
-        results = grader._grade_files(test_files["exercise"], test_files["correct_answer"])
+        results = grader.grade_files(test_files["exercise"], test_files["correct_answer"])
         assert results is not None
-        assert results["total"] >= 5
+        assert isinstance(results, GradingResult)
+        assert results.total >= 5
     
     def test_list_files(self, grader):
         """测试文件列表"""
-        files = grader._list_files("exercises")
+        files = grader._data_manager.list_files("exercises")
         assert isinstance(files, list)
+    
+    def test_grade_directly(self, grader):
+        """测试直接批改题目"""
+        questions = [
+            Question(index=1, expression="2 + 3", answer=5, type="加法"),
+            Question(index=2, expression="5 - 2", answer=3, type="减法"),
+            Question(index=3, expression="4 x 5", answer=20, type="乘法"),
+        ]
+        answers = {1: 5, 2: 3, 3: 20}
+        
+        results = grader.grade(questions, answers)
+        
+        assert isinstance(results, GradingResult)
+        assert results.total == 3
+        assert results.correct == 3
+        assert results.wrong == 0
+        assert results.accuracy == 100.0
+    
+    def test_grade_partial_correct(self, grader):
+        """测试部分正确的情况"""
+        questions = [
+            Question(index=1, expression="2 + 3", answer=5, type="加法"),
+            Question(index=2, expression="5 - 2", answer=3, type="减法"),
+            Question(index=3, expression="4 x 5", answer=20, type="乘法"),
+        ]
+        answers = {1: 5, 2: 4, 3: 20}  # 第二题错误
+        
+        results = grader.grade(questions, answers)
+        
+        assert results.total == 3
+        assert results.correct == 2
+        assert results.wrong == 1
+        assert results.accuracy == pytest.approx(66.7, 0.1)
 
 
 class TestGradingAccuracy:
