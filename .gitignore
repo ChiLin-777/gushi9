@@ -1,69 +1,42 @@
-ï»¿# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-*.spec
-
-# Virtual Environment
-venv/
-ENV/
-env/
-.venv/
-.env/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.nox/
-test-results/
-
-# Project specific
-data/*.txt
-data/*.json
-data/records/
-!data/.gitkeep
-
-# OS
-Thumbs.db
-desktop.ini
-
-# Logs
-*.log
-logs/
-
-# Packaging
-*.exe
-*.dll
-*.pdb
-
-# PyInstaller
-*.spec
-build/
-dist/
+# Python±àÒëÎÄ¼þ 
+__pycache__/ 
+*.pyc 
+*.pyo 
+*.pyd 
+.Python 
+ 
+# ÐéÄâ»·¾³ 
+venv/ 
+env/ 
+.env/ 
+.venv/ 
+ 
+# Êý¾ÝÎÄ¼þ 
+data/ 
+*.txt 
+*.json 
+*.csv 
+ 
+# ¹¹½¨²úÎï 
+build/ 
+dist/ 
+*.spec 
+ 
+# ²âÊÔ 
+.pytest_cache/ 
+.coverage 
+htmlcov/ 
+ 
+# ±à¼­Æ÷ 
+.vscode/ 
+.idea/ 
+*.swp 
+*.swo 
+*~ 
+ 
+# ²Ù×÷ÏµÍ³ 
+.DS_Store 
+Thumbs.db 
+ 
+# ÈÕÖ¾ 
+*.log 

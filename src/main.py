@@ -6,6 +6,7 @@
 ================================================
 """
 import sys
+import argparse
 
 from .generator import QuestionGenerator
 from .manager import ExerciseManager
@@ -18,7 +19,7 @@ from .user_manager import UserManager
 class App:
     """口算练习管理系统主应用"""
     
-    VERSION = "1.0.0"
+    VERSION = "2.0.0"
 
     def __init__(self):
         self._modules = {
@@ -52,6 +53,7 @@ class App:
         print("=" * 50)
         print("\n      [华经理] 请使用菜单 1-5 功能")
         print("      [小  明] 请使用菜单 6 进行练习")
+        print("      [GUI模式] 使用 --gui 参数启动图形界面")
 
     def _show_menu(self):
         """显示功能菜单"""
@@ -138,9 +140,18 @@ class App:
 
 def main():
     """主函数入口"""
-    app = App()
-    app.run()
-    print("\n感谢使用口算练习管理系统！再见！\n")
+    parser = argparse.ArgumentParser(description="口算练习管理系统")
+    parser.add_argument('--gui', action='store_true', help='启动图形用户界面')
+    args = parser.parse_args()
+    
+    if args.gui:
+        from .gui.main_window import MainWindow
+        app = MainWindow()
+        app.run()
+    else:
+        app = App()
+        app.run()
+        print("\n感谢使用口算练习管理系统！再见！\n")
 
 
 if __name__ == "__main__":

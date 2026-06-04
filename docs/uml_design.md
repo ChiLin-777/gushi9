@@ -210,3 +210,136 @@
 | **依赖注入** | 各模块通过构造函数注入依赖 | 降低耦合，便于测试 |
 | **消除重复代码** | 统一文件操作逻辑 | 减少代码重复，提高可维护性 |
 | **单一职责** | 拆分 `InteractivePractice` 的统计功能 | 职责清晰，易于维护 |
+
+
+
+📄 UML类图设计文档
+
+plainText
+# 口算练习系统 - GUI版本 UML类图设计文档
+
+## 一、系统架构概览
+
+本系统采用模块化设计，包含主窗口和四个功能模块，实现低耦合、高内聚的架构目标。
+
+## 二、UML类图（文字版）
+
+┌─────────────────────────────────────────────────────────────────────┐ │ MainWindow (主窗口) │ ├─────────────────────────────────────────────────────────────────────┤ │ 属性: │ │ • title: str # 窗口标题 │ │ • geometry: str # 窗口尺寸 │ │ • style: ttk.Style # 样式对象 │ │ • button_frame: ttk.Frame # 按钮框架 │ │ │ │ 方法: │ │ • init() # 初始化窗口 │ │ • _show_generator() # 显示出题模块 │ │ • _show_grader() # 显示批改模块 │ │ • _show_practice() # 显示练习模块 │ │ • _show_statistics() # 显示统计模块 │ │ • quit() # 退出程序 │ └───────────────────────────┬─────────────────────────────────────────┘ │ 组合关系 ┌───────────────────┼───────────────────┐ │ │ │ ▼ ▼ ▼ ┌───────────────┐ ┌───────────────┐ ┌───────────────┐ │GeneratorModule│ │ GraderModule │ │PracticeModule │ │ (出题模块) │ │ (批改模块) │ │ (练习模块) │ ├───────────────┤ ├───────────────┤ ├───────────────┤ │ 属性: │ │ 属性: │ │ 属性: │ │ • count_var │ │ • exercise_file│ │ • questions │ │ • type_var │ │ • answer_file │ │ • current_idx │ │ • result_label│ │ • result_text │ │ • correct_cnt │ ├───────────────┤ ├───────────────┤ │ • wrong_cnt │ │ 方法: │ │ 方法: │ │ • subject │ │ • _generate() │ │ • browse*() │ ├───────────────┤ └───────────────┘ │ • _grade() │ │ 方法: │ └───────────────┘ │ • _start() │ │ • _submit() │ │ • _show_q() │ │ • _show_r() │ └───────────────┘ │ ▼ ┌───────────────┐ │ StatModule │ │ (统计模块) │ ├───────────────┤ │ 属性: │ │ • stats │ │ • history │ ├───────────────┤ │ 方法: │ │ • refresh() │ └───────────────┘
+
+
+plainText
+
+## 三、类详细说明
+
+### 1. MainWindow（主窗口）
+
+| 类型 | 名称 | 说明 |
+|------|------|------|
+| 属性 | title | 窗口标题 |
+| 属性 | geometry | 窗口尺寸 |
+| 属性 | style | 样式管理器 |
+| 属性 | button_frame | 按钮框架 |
+| 方法 | _show_generator() | 显示出题模块 |
+| 方法 | _show_grader() | 显示批改模块 |
+| 方法 | _show_practice() | 显示练习模块 |
+| 方法 | _show_statistics() | 显示统计模块 |
+
+### 2. GeneratorModule（出题模块）
+
+| 类型 | 名称 | 说明 |
+|------|------|------|
+| 属性 | count_var | 题目数量变量 |
+| 属性 | type_var | 题目类型变量 |
+| 属性 | result_label | 生成结果显示 |
+| 方法 | _generate() | 生成题目 |
+
+### 3. GraderModule（批改模块）
+
+| 类型 | 名称 | 说明 |
+|------|------|------|
+| 属性 | exercise_file | 题目文件路径 |
+| 属性 | answer_file | 答案文件路径 |
+| 属性 | result_text | 批改结果显示 |
+| 方法 | _browse_exercise() | 浏览题目文件 |
+| 方法 | _browse_answer() | 浏览答案文件 |
+| 方法 | _grade() | 执行批改 |
+
+### 4. PracticeModule（练习模块）
+
+| 类型 | 名称 | 说明 |
+|------|------|------|
+| 属性 | questions | 题目列表 |
+| 属性 | current_idx | 当前题目索引 |
+| 属性 | correct_cnt | 正确答题数 |
+| 属性 | wrong_cnt | 错误答题数 |
+| 属性 | subject | 观察者主题 |
+| 方法 | _start_practice() | 开始练习 |
+| 方法 | _submit_answer() | 提交答案 |
+| 方法 | _show_question() | 显示题目 |
+| 方法 | _show_result() | 显示结果 |
+
+### 5. StatModule（统计模块）
+
+| 类型 | 名称 | 说明 |
+|------|------|------|
+| 属性 | stats | 总体统计数据 |
+| 属性 | history | 历史记录列表 |
+| 方法 | refresh() | 刷新显示 |
+
+## 四、类关系说明
+
+| 关系类型 | 关系描述 |
+|---------|---------|
+| 组合关系 | MainWindow包含各功能模块 |
+| 依赖关系 | PracticeModule依赖QuestionGenerator |
+| 依赖关系 | PracticeModule依赖Observer模式 |
+| 依赖关系 | GraderModule依赖Question类 |
+
+## 五、模块依赖图
+
+MainWindow (主窗口) │ ├──► GeneratorModule ──► QuestionGenerator (生成题目) │ ├──► GraderModule ──► Question (解析题目) │ ├──► PracticeModule ──► QuestionGenerator (生成题目) │ └──► PracticeSubject (观察者主题) │ └──► Observer (观察者) │ └──► StatModule ──► StatisticsManager (统计数据)
+
+
+plainText
+
+## 六、观察者模式组件
+
+### Subject（主题基类）
+- attach(observer) - 添加观察者
+- detach(observer) - 移除观察者
+- notify(event) - 通知所有观察者
+
+### PracticeSubject（练习主题）
+- 属性: correct_count, wrong_count, current_idx, total_count
+- 方法: set_correct(), set_wrong(), set_progress()
+
+### Observer（观察者）
+
+| 观察者类 | 响应事件 | 更新目标 |
+|---------|---------|---------|
+| CorrectLabelObserver | correct_changed | 正确标签 |
+| WrongLabelObserver | wrong_changed | 错误标签 |
+| ProgressObserver | progress_changed | 进度条 |
+
+## 七、事件列表
+
+### 按钮点击事件
+- 批量出题、文件批改、交互式练习、成绩统计、用户管理、退出系统
+- 生成题目、浏览、开始批改、开始练习、提交、返回/关闭
+
+### 自定义事件
+- correct_changed - 正确数变化
+- wrong_changed - 错误数变化
+- progress_changed - 进度变化
+
+## 八、设计原则
+
+### GUI设计原则
+- 简洁性、一致性、易用性、美观性、容错性、响应及时、儿童友好
+
+### 架构设计原则
+- 低耦合、高内聚、观察者模式、MVP模式
+✅ 文档已保存
+文件路径：C:\Users\lsy\Desktop\5.31\5.30\docs\uml_design.md
+
+文档包含完整的UML类图、类详细说明、观察者模式应用、事件列表和设计原则！
