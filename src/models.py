@@ -4,6 +4,19 @@ from typing import Optional, List, Dict
 
 
 @dataclass
+class Student:
+    """学生数据模型"""
+    student_id: int = None
+    name: str = ""
+    class_name: str = None
+    grade: int = None
+    created_at: str = None
+
+    def __repr__(self):
+        return f"Student(student_id={self.student_id}, name='{self.name}', class='{self.class_name}', grade={self.grade})"
+
+
+@dataclass
 class Question:
     """题目数据模型"""
     index: int

@@ -1,227 +1,248 @@
-﻿# 口算练习管理系统
+﻿# 口算练习系统
 
-## 项目简介
+一个基于Python和SQLite的口算练习系统，支持学生答题、成绩统计和错题分析功能。
 
-口算练习管理系统是一款基于 Python 开发的 CLI 命令行应用程序，面向小学生提供口算能力训练功能，支持教师批量出题、自动批改和成绩统计分析。
+## 一、项目简介
 
-## 技术栈
+本系统旨在帮助小学生进行口算练习，教师可以查看学生成绩和错题统计，便于分析易错题型。
 
-- **编程语言**: Python 3.8+
-- **测试框架**: pytest
-- **代码规范**: PEP 8
-- **版本控制**: Git
-- **打包工具**: PyInstaller
+### 功能特性
 
-## 功能说明
+- ✅ 学生登录答题
+- ✅ 自动保存答题记录
+- ✅ 成绩统计与分析
+- ✅ 错题统计与高频错题分析
+- ✅ 教师查看成绩报表
+- ✅ SQLite数据库持久化
 
-| 编号 | 功能 | 使用者 | 说明 |
-|------|------|--------|------|
-| 1 | 批量生成练习题 | 华经理 | 生成10-50道加减乘除口算题 |
-| 2 | 查看/选择题目 | 华经理 | 浏览已生成的题目文件 |
-| 3 | 批改文件答案 | 华经理 | 自动批改答题文件并输出结果 |
-| 4 | 统计成绩 | 华经理 | 汇总历史练习成绩数据 |
-| 5 | 用户管理 | 华经理 | 管理用户信息 |
-| 6 | 交互式口算练习 | 小明 | 实时出题、即时反馈、统计得分 |
-| 0 | 退出系统 | - | 安全退出程序 |
+### 技术栈
 
-## 项目结构
+| 分类 | 技术 | 版本 |
+| :--- | :--- | :--- |
+| 语言 | Python | 3.10+ |
+| 数据库 | SQLite | 3.x |
+| 测试 | pytest | 7.x+ |
+
+---
+
+## 二、快速开始
+
+### 2.1 环境要求
+
+- Python 3.10 或更高版本
+- SQLite 3.0 或更高版本
+
+### 2.2 安装依赖
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2.3 初始化数据库
+
+```bash
+python init_database.py
+```
+
+### 2.4 运行测试
+
+```bash
+python -m pytest tests/ -v
+```
+
+---
+
+## 三、项目结构
 
 ```
-.
-├── src/                    # 源代码目录
-│   ├── __init__.py        # 包初始化
-│   ├── main.py            # 主入口程序
-│   ├── base.py            # 基类定义
-│   ├── models.py          # 数据模型
-│   ├── data_manager.py    # 数据管理器
-│   ├── generator.py       # 出题模块
-│   ├── manager.py         # 题目管理模块
-│   ├── grader.py          # 批改模块
-│   ├── statistic.py       # 统计模块
-│   ├── interactive.py     # 交互练习模块
-│   └── user_manager.py    # 用户管理模块
-├── tests/                  # 测试代码目录
-│   ├── __init__.py        # 测试包初始化
-│   ├── test_generator.py  # 出题模块测试
-│   ├── test_grader.py     # 批改模块测试
-│   ├── test_interactive.py# 交互练习测试
-│   └── test_complete.py   # 完整测试套件
+├── src/                     # 源代码目录
+│   ├── __init__.py
+│   ├── database/           # 数据库模块
+│   │   ├── __init__.py
+│   │   ├── db_util.py      # 数据库工具类（单例模式）
+│   │   ├── db_init.py      # 数据库初始化
+│   │   └── db_config.py    # 数据库配置
+│   ├── gui/                # GUI模块（保留原有功能）
+│   └── utils/              # 工具函数
+├── tests/                  # 单元测试
+│   └── test_db_operations.py
+├── data/                   # 数据库文件目录
+│   └── math.db             # SQLite数据库文件
 ├── docs/                   # 文档目录
-│   ├── specifications.md  # 需求规格说明
-│   ├── static_analysis.md # 静态分析报告
-│   ├── uml_design.md      # UML设计文档
-│   ├── coding_standards.md# 编码规范
-│   └── gitee_guide.md     # Git管理指南
-├── data/                   # 数据存储目录
-├── README.md              # 项目说明文档
-├── .gitignore             # Git忽略配置
-└── requirements.txt       # 依赖清单
+│   ├── use_case_report.md  # 用例报告
+│   ├── data_dictionary.md  # 数据字典
+│   ├── er_conceptual_model.md
+│   ├── relational_design.md
+│   ├── physical_design.md
+│   └── sql_examples.md     # SQL示例
+├── init_database.py        # 数据库初始化脚本
+├── requirements.txt        # 依赖清单
+├── CODE_STYLE.md           # 编码规范
+├── GIT_GUIDE.md            # Git规范
+└── README.md               # 项目说明
 ```
 
-## 快速开始
+---
 
-### 环境要求
-- Python 3.8 或更高版本
-- pytest 测试框架
-- PyInstaller（可选，用于打包）
+## 四、数据库设计
 
-### 安装依赖
-```bash
-pip install pytest pyinstaller
+### 4.1 数据表结构
+
+| 表名 | 说明 |
+| :--- | :--- |
+| `students` | 学生信息表 |
+| `questions` | 题库表 |
+| `answer_records` | 答题记录表 |
+| `scores` | 成绩汇总表 |
+
+### 4.2 核心表结构
+
+**students（学生表）**
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| student_id | INTEGER | 主键，自增 |
+| name | TEXT | 学生姓名 |
+| class_name | TEXT | 班级名称 |
+| grade | INTEGER | 年级 |
+| created_at | TIMESTAMP | 创建时间 |
+
+**questions（题库表）**
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| question_id | INTEGER | 主键，自增 |
+| expression | TEXT | 题目表达式 |
+| answer | INTEGER | 正确答案 |
+| type | TEXT | 题目类型（加法/减法/乘法/除法） |
+| difficulty | INTEGER | 难度等级（1-3） |
+
+**answer_records（答题记录表）**
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| record_id | INTEGER | 主键，自增 |
+| student_id | INTEGER | 学生ID（外键） |
+| question_id | INTEGER | 题目ID（外键） |
+| user_answer | INTEGER | 学生答案 |
+| is_correct | BOOLEAN | 是否正确 |
+
+**scores（成绩汇总表）**
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| score_id | INTEGER | 主键，自增 |
+| student_id | INTEGER | 学生ID（外键） |
+| total_questions | INTEGER | 总题数 |
+| correct_count | INTEGER | 正确数 |
+| wrong_count | INTEGER | 错误数 |
+| accuracy | REAL | 正确率 |
+| elapsed_time | REAL | 用时（秒） |
+
+---
+
+## 五、核心API
+
+### 5.1 数据库工具类
+
+```python
+from src.database import DBUtil
+
+# 获取数据库实例（单例模式）
+db = DBUtil.get_instance()
+
+# 插入数据
+student_id = db.insert("students", {
+    "name": "小明",
+    "class_name": "三年级一班",
+    "grade": 3
+})
+
+# 查询数据
+students = db.fetch_all("SELECT * FROM students")
+
+# 更新数据
+db.update("students", {"class_name": "三年级二班"}, "student_id = ?", (student_id,))
+
+# 删除数据
+db.delete("students", "student_id = ?", (student_id,))
+
+# 使用上下文管理器（自动事务）
+with db:
+    db.insert("questions", {...})
+    db.insert("answer_records", {...})
 ```
 
-### 运行程序
-```bash
-# 运行主程序
-python src/main.py
+### 5.2 错题统计
+
+```python
+# 统计学生错题数量
+wrong_count = db.fetch_value("""
+    SELECT COUNT(*) FROM answer_records 
+    WHERE student_id = ? AND is_correct = 0
+""", (student_id,))
+
+# 获取高频错题TOP10
+high_freq = db.fetch_all("""
+    SELECT q.expression, COUNT(*) as wrong_count
+    FROM answer_records ar
+    JOIN questions q ON ar.question_id = q.question_id
+    WHERE ar.is_correct = 0
+    GROUP BY q.question_id
+    ORDER BY wrong_count DESC
+    LIMIT 10
+""")
 ```
 
-### 运行测试
+---
+
+## 六、测试覆盖
+
 ```bash
 # 运行所有测试
-pytest tests/ -v
+python -m pytest tests/test_db_operations.py -v
 
-# 运行指定模块测试
-pytest tests/test_generator.py -v
-pytest tests/test_grader.py -v
-pytest tests/test_interactive.py -v
+# 测试结果示例
+========================================== test session starts ==========================================
+collected 20 items                                                                                       
+
+tests/test_db_operations.py::TestStudentOperations::test_insert_student PASSED                     [  5%]
+tests/test_db_operations.py::TestStudentOperations::test_get_student PASSED                        [ 10%]
+tests/test_db_operations.py::TestStudentOperations::test_update_student PASSED                     [ 15%]
+tests/test_db_operations.py::TestStudentOperations::test_delete_student PASSED                     [ 20%]
+tests/test_db_operations.py::TestStudentOperations::test_list_students PASSED                      [ 25%]
+...
+========================================== 20 passed in 0.83s ===========================================
 ```
 
-### 打包成可执行文件
-```bash
-python -m pyinstaller --onefile --windowed --name "口算练习系统" src/main.py
-```
+---
 
-## 核心模块
+## 七、开发规范
 
-### 1. BaseComponent（基类）
-- 提供统一的初始化和目录管理
-- 定义抽象接口
+### 7.1 编码规范
+- 遵循 PEP 8 规范
+- 使用 4 空格缩进
+- 每行不超过 120 字符
+- 文件编码 UTF-8
 
-### 2. DataManager（数据管理器）
-- 统一数据访问层
-- 文件读写操作封装
+### 7.2 Git规范
+- 分支命名：`feature/xxx`, `fix/xxx`
+- 提交格式：`<类型>(<模块>): <描述>`
+- 示例：`feat(db): 新增错题统计功能`
 
-### 3. QuestionGenerator（出题模块）
-- 支持加法、减法、乘法、除法、混合运算
-- 可自定义题目数量（10-50）
-- 自动保存到文件
+---
 
-### 4. Grader（批改模块）
-- 自动读取题目和答案文件
-- 计算正确率
-- 错题统计
+## 八、贡献指南
 
-### 5. InteractivePractice（交互练习）
-- 10道随机题目
-- 实时反馈对错
-- 用时统计
+1. Fork 项目
+2. 创建特性分支：`git checkout -b feature/xxx`
+3. 提交变更：`git commit -m "feat: xxx"`
+4. 推送到分支：`git push origin feature/xxx`
+5. 创建 Pull Request
 
-## Git 管理规范
+---
 
-### 分支管理策略
-
-```
-main          # 主分支（稳定版本）
-└── develop   # 开发分支（功能集成）
-    ├── feature/xxx    # 功能分支
-    ├── fix/xxx        # Bug修复分支
-    └── hotfix/xxx     # 紧急修复分支
-```
-
-**分支命名规则：**
-- `feature/功能名称` - 新功能开发
-- `fix/问题描述` - Bug修复
-- `hotfix/紧急问题` - 紧急线上修复
-
-### Commit 信息规范
-
-```
-<类型>(<模块>): <简短描述>
-
-[详细描述（可选）]
-```
-
-**类型说明：**
-| 类型 | 说明 |
-|------|------|
-| `feat` | 新增功能 |
-| `fix` | 修复 Bug |
-| `refactor` | 代码重构（不影响功能） |
-| `docs` | 文档更新 |
-| `test` | 测试代码 |
-| `style` | 代码格式调整 |
-| `chore` | 构建/工具配置 |
-
-**示例：**
-```
-feat(generator): 添加乘法题目生成功能
-
-- 新增 _generate_multiplication() 方法
-- 支持1-9范围内的乘法运算
-```
-
-## Python 编程规范
-
-### 命名规范
-
-| 类型 | 规则 | 示例 |
-|------|------|------|
-| 类名 | 大驼峰 | `QuestionGenerator` |
-| 方法名 | 小驼峰 | `generate_addition()` |
-| 变量名 | 小驼峰 | `question_count` |
-| 私有属性 | 下划线前缀 | `_data_manager` |
-| 常量 | 全大写 + 下划线 | `MAX_QUESTIONS = 50` |
-
-### 注释规范
-
-- **模块注释**: 模块开头说明功能和作者
-- **类注释**: 说明类的职责和用法
-- **方法注释**: 说明功能、参数、返回值
-- **复杂逻辑**: 添加必要的行注释
-
-### 代码结构
-
-```python
-# 导入顺序：标准库 → 第三方库 → 本项目模块
-import os
-import sys
-from dataclasses import dataclass
-from typing import List, Optional
-
-# 空行规范：类之间空2行，方法之间空1行
-class MyClass:
-    """类注释"""
-    
-    def method1(self):
-        """方法注释"""
-        pass
-    
-    def method2(self):
-        """方法注释"""
-        pass
-```
-
-### 类型提示
-
-```python
-def generate(self, count: int = 20, qtype: str = "混合运算") -> List[Question]:
-    """生成指定数量和类型的题目"""
-    pass
-```
-
-## 开发流程
-
-1. **创建分支**: `git checkout -b feature/xxx`
-2. **开发功能**: 实现代码和测试
-3. **代码审查**: 提交 Pull Request
-4. **合并分支**: 代码审查通过后合并到 develop
-5. **发布版本**: 从 develop 合并到 main
-
-## 许可证
+## 九、许可证
 
 MIT License
 
-## 贡献
+---
 
-欢迎提交 Issue 和 Pull Request！
+**项目维护** | 口算练习系统开发团队  
+**最后更新** | 2026年6月

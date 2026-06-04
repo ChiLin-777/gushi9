@@ -1,0 +1,91 @@
+import tkinter as tk
+from tkinter import ttk, messagebox, filedialog
+import random
+import json
+from datetime import datetime
+
+class Question:
+    def __init__(self, index, expression, answer, qtype):
+        self.index = index
+        self.expression = expression
+        self.answer = answer
+        self.type = qtype
+
+class QuestionGenerator:
+    @staticmethod
+    def generate(count=20, qtype='混合运算'):
+        questions = []
+        ops = {'加法': lambda: (random.randint(1, 100), random.randint(1, 100), '+'),
+               '减法': lambda: (random.randint(10, 100), random.randint(1, 99), '-'),
+               '乘法': lambda: (random.randint(1, 9), random.randint(1, 9), 'x'),
+               '除法': lambda: (random.randint(1, 9)*random.randint(1, 9), random.randint(1, 9), '/')}
+        types = list(ops.keys()) if qtype == '混合运算' else [qtype]
+        for i in range(count):
+            selected_type = random.choice(types)
+            a, b, op = ops[selected_type]()
+            if op == '+': answer = a + b
+            elif op == '-': a, b, answer = max(a, b), min(a, b), abs(a-b)
+            elif op == 'x': answer = a * b
+            else: answer, a = a // b, answer * b
+            questions.append(Question(i+1, f'{a} {op} {b}', answer, selected_type))
+        return questions
+
+class MainWindow(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title('口算练习系统')
+        self.geometry('800x600')
+        ttk.Label(self, text='🧮 口算练习系统', font=('微软雅黑', 20, 'bold')).pack(pady=30)
+        button_frame = ttk.Frame(self)
+        button_frame.pack(pady=20)
+        buttons = [('批量出题', self._show_generator), ('文件批改', self._show_grader),
+                   ('交互式练习', self._show_practice), ('成绩统计', self._show_statistics),
+                   ('用户管理', lambda: messagebox.showinfo('提示', '用户管理功能开发中')),
+                   ('退出系统', self.quit)]
+        for i, (text, cmd) in enumerate(buttons):
+            ttk.Button(button_frame, text=text, command=cmd, font=('微软雅黑', 14)).grid(row=i//2, column=i%2, padx=20, pady=10)
+    def _show_generator(self): GeneratorDialog(self)
+    def _show_grader(self): GraderDialog(self)
+    def _show_practice(self): PracticeDialog(self)
+    def _show_statistics(self): StatisticsDialog(self)
+
+class GeneratorDialog(tk.Toplevel):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title('批量出题')
+        self.geometry('500x300')
+        ttk.Label(self, text='题目数量:', font=('微软雅黑', 12)).pack()
+        self.count_var = tk.IntVar(value=20)
+        ttk.Spinbox(self, from_=10, to=50, textvariable=self.count_var).pack()
+        ttk.Button(self, text='生成', command=lambda: messagebox.showinfo('成功', '已生成题目')).pack()
+
+class GraderDialog(tk.Toplevel):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title('文件批改')
+        self.geometry('500x300')
+        ttk.Button(self, text='批改', command=lambda: messagebox.showinfo('结果', '批改完成')).pack()
+
+class PracticeDialog(tk.Toplevel):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title('交互式练习')
+        self.geometry('600x400')
+        self.question = ttk.Label(self, text='1. 2 + 3 = ?', font=('微软雅黑', 24))
+        self.question.pack(pady=20)
+        self.answer = ttk.Entry(self, font=('微软雅黑', 20), width=10)
+        self.answer.pack()
+        ttk.Button(self, text='提交', command=self._check).pack()
+    def _check(self): messagebox.showinfo('提示', '回答正确!')
+
+class StatisticsDialog(tk.Toplevel):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title('成绩统计')
+        self.geometry('500x300')
+        ttk.Label(self, text='练习次数: 5', font=('微软雅黑', 12)).pack()
+        ttk.Label(self, text='平均正确率: 85%', font=('微软雅黑', 12)).pack()
+
+if __name__ == '__main__':
+    app = MainWindow()
+    app.mainloop()

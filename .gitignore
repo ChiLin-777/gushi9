@@ -1,42 +1,42 @@
-# Python±àÒëÎÄ¼ş 
-__pycache__/ 
-*.pyc 
-*.pyo 
-*.pyd 
-.Python 
- 
-# ĞéÄâ»·¾³ 
-venv/ 
-env/ 
-.env/ 
-.venv/ 
- 
-# Êı¾İÎÄ¼ş 
-data/ 
-*.txt 
-*.json 
-*.csv 
- 
-# ¹¹½¨²úÎï 
-build/ 
-dist/ 
-*.spec 
- 
-# ²âÊÔ 
-.pytest_cache/ 
-.coverage 
-htmlcov/ 
- 
-# ±à¼­Æ÷ 
-.vscode/ 
-.idea/ 
-*.swp 
-*.swo 
-*~ 
- 
-# ²Ù×÷ÏµÍ³ 
-.DS_Store 
-Thumbs.db 
- 
-# ÈÕÖ¾ 
-*.log 
+# Python
+*.pyc
+*.pyo
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# æ•°æ®åº“
+*.db
+data/*.db
+*.sqlite
+
+# ç¯å¢ƒ
+.env
+venv/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# æ“ä½œç³»ç»Ÿ
+.DS_Store
+Thumbs.db
+
+# æ—¥å¿—
+*.log
+logs/
+
+# æ„å»º
+dist/
+build/
+*.egg-info/
+
+# ä¸´æ—¶æ–‡ä»¶
+*.tmp
+*.temp
